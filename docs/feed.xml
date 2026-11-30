@@ -4,7 +4,7 @@
     <title>Kolby AI Podcast</title>
     <description>Kolby AI Podcast je týždenný slovenský podcast o umelej inteligencii. Každý pondelok ti v skratke poviem, čo sa nové dialo vo svete AI – nové modely, nástroje, výskum aj praktické tipy ako AI využiť v bežnom živote. Moderuje AI hlas, obsah generuje Gemini, správy čerpám z overených zdrojov. Ideálne na rannú kávu alebo cestou do práce.</description>
     <language>sk</language>
-    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-23</link>
+    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-30</link>
     <ns0:author>Andrej Kolbaský</ns0:author>
     <ns0:explicit>false</ns0:explicit>
     <ns0:category text="Technology" />
@@ -16,8 +16,18 @@
     <image>
       <url>https://akalabeth77.github.io/ai-podcast/cover.png</url>
       <title>Kolby AI Podcast</title>
-      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-23</link>
+      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-30</link>
     </image>
+    <item>
+      <title>Ep. 130: Siri učí z novín Nvidia pred kongresom Amazon útočí na kanceláriu</title>
+      <description>Ahojte milí poslucháčia vitajte v novej epizóde Kolby AI Podcastu Toto je sto tridsaťta epizóda a dnes je pondelok tridsiaty november dva tisíce dvadsaťšesť Srdečne sa teším že sa k nám pridávate na začiatku nového týždňa whether you are commuting to work making coffee or just relaxing on the sofa I am your host and guide through the world of artificial intelligence
+
+Dnes máme plný batoh tém Takto to vyzerá v pláne Apple robí partnerstvá s vydavateľmi novín aby Siri mala presnejšie odpovede Anth...</description>
+      <pubDate>Mon, 30 Nov 2026 18:04:16 +0000</pubDate>
+      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-30/kolby-ai-2026-11-30.mp3</guid>
+      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-30/kolby-ai-2026-11-30.mp3" length="6135552" type="audio/mpeg" />
+      <ns0:duration>00:17:02</ns0:duration>
+    </item>
     <item>
       <title>Ep. 129: Návrat kráľa čipov a AI nákupy na Black Friday</title>
       <description>Ahojte milí poslucháči a vítam vás pri ďalšej epizóde Kolby AI Podcastu. Dnes je pondelok dvadsiaty treti november dva tisíc dvadsaťšesť a my sme pri sebe v epizóde číslo sto dvadsaťdeväť. Teším sa že ste zapnuli a že spolu budeme dnes zistovať čo sa vo svete umelej inteligencie udeje. Máme pred sebou neskutočne intenzívny týždeň a dnešný program je nabitý až po kraj. Začneme tým čo celý tech svet rozvíril a je to totiž dramatický návrat Jensena Huanga do čela spoločnosti Nvidia. Prejdeme si vše...</description>
@@ -577,16 +587,6 @@ Dnes nás čaká skutočne pestrý program. Poz...</description>
       <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-09/kolby-ai-2026-08-09.mp3</guid>
       <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-09/kolby-ai-2026-08-09.mp3" length="9269856" type="audio/mpeg" />
       <ns0:duration>00:25:44</ns0:duration>
-    </item>
-    <item>
-      <title>Ep. 70: AI spomalí, roztrasie a zarába – víkendový prehľad.</title>
-      <description>Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiat prvej epizóde vášho obľúbeného podcastu. Dnes je sobota, ôsmeho augusta roka dvetisíc dvadsaťšesť, a ako vždy vás čaká poriadna dávka noviniek, analýz a možno aj trocha humoru z AI sveta. Pripravte si kávu, čaj alebo čo len chcete, pohodlne sa usaďte, pretože dnes máme naozaj nabitý program.
-
-Čo ná...</description>
-      <pubDate>Sat, 08 Aug 2026 06:26:15 +0000</pubDate>
-      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-08/kolby-ai-2026-08-08.mp3</guid>
-      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-08/kolby-ai-2026-08-08.mp3" length="12476160" type="audio/mpeg" />
-      <ns0:duration>00:34:39</ns0:duration>
     </item>
   </channel>
 </rss>

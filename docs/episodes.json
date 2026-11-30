@@ -1,5 +1,15 @@
 [
   {
+    "id": "2026-11-30",
+    "number": 130,
+    "title": "Ep. 130: Siri učí z novín Nvidia pred kongresom Amazon útočí na kanceláriu",
+    "description": "Ahojte milí poslucháčia vitajte v novej epizóde Kolby AI Podcastu Toto je sto tridsaťta epizóda a dnes je pondelok tridsiaty november dva tisíce dvadsaťšesť Srdečne sa teším že sa k nám pridávate na začiatku nového týždňa whether you are commuting to work making coffee or just relaxing on the sofa I am your host and guide through the world of artificial intelligence\n\nDnes máme plný batoh tém Takto to vyzerá v pláne Apple robí partnerstvá s vydavateľmi novín aby Siri mala presnejšie odpovede Anth...",
+    "pub_date": "Mon, 30 Nov 2026 18:04:16 +0000",
+    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-30/kolby-ai-2026-11-30.mp3",
+    "mp3_size": 6135552,
+    "duration": "00:17:02"
+  },
+  {
     "id": "2026-11-23",
     "number": 129,
     "title": "Ep. 129: Návrat kráľa čipov a AI nákupy na Black Friday",
@@ -588,15 +598,5 @@
     "mp3_size": 9269856,
     "duration": "00:25:44",
     "number": 71
-  },
-  {
-    "id": "2026-08-08",
-    "title": "Ep. 70: AI spomalí, roztrasie a zarába – víkendový prehľad.",
-    "description": "Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiat prvej epizóde vášho obľúbeného podcastu. Dnes je sobota, ôsmeho augusta roka dvetisíc dvadsaťšesť, a ako vždy vás čaká poriadna dávka noviniek, analýz a možno aj trocha humoru z AI sveta. Pripravte si kávu, čaj alebo čo len chcete, pohodlne sa usaďte, pretože dnes máme naozaj nabitý program.\n\nČo ná...",
-    "pub_date": "Sat, 08 Aug 2026 06:26:15 +0000",
-    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-08/kolby-ai-2026-08-08.mp3",
-    "mp3_size": 12476160,
-    "duration": "00:34:39",
-    "number": 70
   }
 ]
