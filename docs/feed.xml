@@ -4,7 +4,7 @@
     <title>Kolby AI Podcast</title>
     <description>Kolby AI Podcast je týždenný slovenský podcast o umelej inteligencii. Každý pondelok ti v skratke poviem, čo sa nové dialo vo svete AI – nové modely, nástroje, výskum aj praktické tipy ako AI využiť v bežnom živote. Moderuje AI hlas, obsah generuje Gemini, správy čerpám z overených zdrojov. Ideálne na rannú kávu alebo cestou do práce.</description>
     <language>sk</language>
-    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-30</link>
+    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-07</link>
     <ns0:author>Andrej Kolbaský</ns0:author>
     <ns0:explicit>false</ns0:explicit>
     <ns0:category text="Technology" />
@@ -16,8 +16,16 @@
     <image>
       <url>https://akalabeth77.github.io/ai-podcast/cover.png</url>
       <title>Kolby AI Podcast</title>
-      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-11-30</link>
+      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-07</link>
     </image>
+    <item>
+      <title>Ep. 131: Agenti sa spája, hudba padá, Európa reguluje</title>
+      <description>Ahojte milí poslucháčia vitajte v novej epizóde Kolby AI Podcastu. Toto je sto tridsaťprvá epizóda a dnes je pondelok sedmy december dva tisíce dvadsaťšesť. Srdečne sa teším že sa k nám pridávate na začiatok nového týždňa. Pred nami je naozaj bohatý program. V svetových správach sa pozrieme na to ako sa obrovia ako Nvidia Microsoft a Open AI dohodli na tom aby ich umelí agenti vedeli spolu rozprávať a vymenovať si zručnosti. Potom sa pustíme do témy AI paranoie v Holywoode kde ľudia už vidia ume...</description>
+      <pubDate>Mon, 07 Dec 2026 20:48:35 +0000</pubDate>
+      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-07/kolby-ai-2026-12-07.mp3</guid>
+      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-07/kolby-ai-2026-12-07.mp3" length="7917264" type="audio/mpeg" />
+      <ns0:duration>00:21:59</ns0:duration>
+    </item>
     <item>
       <title>Ep. 130: Siri učí z novín Nvidia pred kongresom Amazon útočí na kanceláriu</title>
       <description>Ahojte milí poslucháčia vitajte v novej epizóde Kolby AI Podcastu Toto je sto tridsaťta epizóda a dnes je pondelok tridsiaty november dva tisíce dvadsaťšesť Srdečne sa teším že sa k nám pridávate na začiatku nového týždňa whether you are commuting to work making coffee or just relaxing on the sofa I am your host and guide through the world of artificial intelligence
@@ -579,14 +587,6 @@ Dnes nás čaká skutočne pestrý program. Poz...</description>
       <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-10/kolby-ai-2026-08-10.mp3</guid>
       <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-10/kolby-ai-2026-08-10.mp3" length="11677104" type="audio/mpeg" />
       <ns0:duration>00:32:26</ns0:duration>
-    </item>
-    <item>
-      <title>Ep. 71: Znečistenie, zmysel hudby a zastavená sila AI</title>
-      <description>Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiatjeden epizóde vášho obľúbeného podcastu. Dnes je nedeľa, deviateho augusta dvetisícšesťdesiatšesť, a veruže sa udialo mnoho zaujímavých vecí, o ktorých sa s vami musím podeliť. Dnešná nedeľa nám prináša mix ekologických výziev, etických dilem v umení a samozrejme aj technologických míľnikov, ktoré m...</description>
-      <pubDate>Sun, 09 Aug 2026 06:23:39 +0000</pubDate>
-      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-09/kolby-ai-2026-08-09.mp3</guid>
-      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-09/kolby-ai-2026-08-09.mp3" length="9269856" type="audio/mpeg" />
-      <ns0:duration>00:25:44</ns0:duration>
     </item>
   </channel>
 </rss>

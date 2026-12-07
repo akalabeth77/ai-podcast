@@ -1,45 +1,5 @@
 [
   {
-    "url": "https://www.theverge.com/tech/1034083/audible-audio-discovery-ai-feature-availability",
-    "title": "Audible is trying to make it easier to find audiobooks you’ll actually like",
-    "date": "2026-11-16"
-  },
-  {
-    "url": "https://www.theverge.com/tech/1034110/google-ask-maps-ai-trip-planning",
-    "title": "Google Maps can now create trip itineraries for you",
-    "date": "2026-11-16"
-  },
-  {
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1031740/jensen-huang-nvidia-scandal-isnt-slowing-down",
-    "title": "The Nvidia scandal isn’t slowing down",
-    "date": "2026-11-16"
-  },
-  {
-    "url": "https://www.theverge.com/tech/1033355/apples-new-study-looks-to-improve-the-effectiveness-of-ai-health-tools",
-    "title": "Apple’s new study looks to improve the effectiveness of AI health tools",
-    "date": "2026-11-16"
-  },
-  {
-    "url": "https://www.theverge.com/tech/1033999/jensen-huang-return-nvidia-megaspeed",
-    "title": "Jensen Huang might be plotting a return and more of the latest Nvidia drama",
-    "date": "2026-11-16"
-  },
-  {
-    "url": "https://techcrunch.com/2026/11/16/freshworks-alums-raise-53m-to-take-on-salesforce-hubspot-with-ai-native-crm/",
-    "title": "Freshworks alums raise $53M to take on Salesforce, HubSpot with AI-native CRM",
-    "date": "2026-11-16"
-  },
-  {
-    "url": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
-    "title": "Apple launches new app to study how people use AI for health",
-    "date": "2026-11-16"
-  },
-  {
-    "url": "https://techcrunch.com/2026/11/15/indian-chip-startup-bharat-semi-lands-24m-seed-round-as-it-eyes-global-ai-sensor-market/",
-    "title": "Indian chip startup Bharat Semi lands $24M seed round as it eyes global AI sensor market",
-    "date": "2026-11-16"
-  },
-  {
     "url": "https://www.theverge.com/tech/1040069/jensen-huang-return-elon-musk-sam-altman-yay",
     "title": "Tech leaders are celebrating Jensen Huang’s return",
     "date": "2026-11-23"
@@ -118,5 +78,45 @@
     "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
     "title": "Nvidia tightens chip controls with new hires and tracking requirements",
     "date": "2026-11-30"
+  },
+  {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+    "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
+    "title": "Welcome to the age of AI paranoia",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+    "title": "Apple could build an App Store for AI agents",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+    "title": "YouTube is demonetizing AI music",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+    "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+    "title": "Suno wants to redefine what counts as AI-generated music with new label",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+    "title": "OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+    "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+    "date": "2026-12-07"
   }
 ]
