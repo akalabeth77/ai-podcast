@@ -4,7 +4,7 @@
     <title>Kolby AI Podcast</title>
     <description>Kolby AI Podcast je týždenný slovenský podcast o umelej inteligencii. Každý pondelok ti v skratke poviem, čo sa nové dialo vo svete AI – nové modely, nástroje, výskum aj praktické tipy ako AI využiť v bežnom živote. Moderuje AI hlas, obsah generuje Gemini, správy čerpám z overených zdrojov. Ideálne na rannú kávu alebo cestou do práce.</description>
     <language>sk</language>
-    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-07</link>
+    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-14</link>
     <ns0:author>Andrej Kolbaský</ns0:author>
     <ns0:explicit>false</ns0:explicit>
     <ns0:category text="Technology" />
@@ -16,8 +16,18 @@
     <image>
       <url>https://akalabeth77.github.io/ai-podcast/cover.png</url>
       <title>Kolby AI Podcast</title>
-      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-07</link>
+      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-14</link>
     </image>
+    <item>
+      <title>Ep. 132: Skydive mení pravidlá hry a Siri sa učí trpezlivosti</title>
+      <description>Ahojte milí poslucháčia, vitajte v novej epizóde Kolby AI Podcastu. Toto je sto tridsaťdruhá epizóda a dnes je pondelok štrnásty december dva tisíce dvadsaťšesť. Srdečne sa teším že sa k nám pridávate na závere tohto pracovného týždňa, keby ste ešte nemali plné ruce práce tak si dajte kávu alebo čaj, usadia sa pohodlne a pustiť sa do toho čo sa v umelej inteligencii odohralo za uplynulý týždeň.
+
+Dnes máme na stôl krásny balík tém. V svetových správach sa pozrieme na to ako Open AI pustil do svet...</description>
+      <pubDate>Tue, 15 Dec 2026 00:09:30 +0000</pubDate>
+      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-14/kolby-ai-2026-12-14.mp3</guid>
+      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-14/kolby-ai-2026-12-14.mp3" length="7545600" type="audio/mpeg" />
+      <ns0:duration>00:20:57</ns0:duration>
+    </item>
     <item>
       <title>Ep. 131: Agenti sa spája, hudba padá, Európa reguluje</title>
       <description>Ahojte milí poslucháčia vitajte v novej epizóde Kolby AI Podcastu. Toto je sto tridsaťprvá epizóda a dnes je pondelok sedmy december dva tisíce dvadsaťšesť. Srdečne sa teším že sa k nám pridávate na začiatok nového týždňa. Pred nami je naozaj bohatý program. V svetových správach sa pozrieme na to ako sa obrovia ako Nvidia Microsoft a Open AI dohodli na tom aby ich umelí agenti vedeli spolu rozprávať a vymenovať si zručnosti. Potom sa pustíme do témy AI paranoie v Holywoode kde ľudia už vidia ume...</description>
@@ -577,16 +587,6 @@ Dnes si posvietime na niekoľko kľúčových tém, ktoré rezonujú vo svete AI
       <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-11/kolby-ai-2026-08-11.mp3</guid>
       <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-11/kolby-ai-2026-08-11.mp3" length="8566848" type="audio/mpeg" />
       <ns0:duration>00:23:47</ns0:duration>
-    </item>
-    <item>
-      <title>Ep. 72: Dôvera v AI: testy, znečistenie a mocné algoritmy</title>
-      <description>Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiatej prvej epizóde vášho obľúbeného AI podcastu. Dnes je pondelok, desiateho augusta dvetisíc dvadsiateho šiesteho roku a ako vždy, máme pre vás pripravenú poriadnu dávku noviniek, analýz a zaujímavých pohľadov na to, ako umelá inteligencia formuje náš svet.
-
-Dnes nás čaká skutočne pestrý program. Poz...</description>
-      <pubDate>Mon, 10 Aug 2026 06:41:09 +0000</pubDate>
-      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-10/kolby-ai-2026-08-10.mp3</guid>
-      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-10/kolby-ai-2026-08-10.mp3" length="11677104" type="audio/mpeg" />
-      <ns0:duration>00:32:26</ns0:duration>
     </item>
   </channel>
 </rss>

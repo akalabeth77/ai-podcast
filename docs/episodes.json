@@ -1,5 +1,15 @@
 [
   {
+    "id": "2026-12-15",
+    "number": 132,
+    "title": "Ep. 132: Skydive mení pravidlá hry a Siri sa učí trpezlivosti",
+    "description": "Ahojte milí poslucháčia, vitajte v novej epizóde Kolby AI Podcastu. Toto je sto tridsaťdruhá epizóda a dnes je pondelok štrnásty december dva tisíce dvadsaťšesť. Srdečne sa teším že sa k nám pridávate na závere tohto pracovného týždňa, keby ste ešte nemali plné ruce práce tak si dajte kávu alebo čaj, usadia sa pohodlne a pustiť sa do toho čo sa v umelej inteligencii odohralo za uplynulý týždeň.\n\nDnes máme na stôl krásny balík tém. V svetových správach sa pozrieme na to ako Open AI pustil do svet...",
+    "pub_date": "Tue, 15 Dec 2026 00:09:30 +0000",
+    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-14/kolby-ai-2026-12-14.mp3",
+    "mp3_size": 7545600,
+    "duration": "00:20:57"
+  },
+  {
     "id": "2026-12-07",
     "number": 131,
     "title": "Ep. 131: Agenti sa spája, hudba padá, Európa reguluje",
@@ -588,15 +598,5 @@
     "mp3_size": 8566848,
     "duration": "00:23:47",
     "number": 73
-  },
-  {
-    "id": "2026-08-10",
-    "title": "Ep. 72: Dôvera v AI: testy, znečistenie a mocné algoritmy",
-    "description": "Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiatej prvej epizóde vášho obľúbeného AI podcastu. Dnes je pondelok, desiateho augusta dvetisíc dvadsiateho šiesteho roku a ako vždy, máme pre vás pripravenú poriadnu dávku noviniek, analýz a zaujímavých pohľadov na to, ako umelá inteligencia formuje náš svet.\n\nDnes nás čaká skutočne pestrý program. Poz...",
-    "pub_date": "Mon, 10 Aug 2026 06:41:09 +0000",
-    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-10/kolby-ai-2026-08-10.mp3",
-    "mp3_size": 11677104,
-    "duration": "00:32:26",
-    "number": 72
   }
 ]
