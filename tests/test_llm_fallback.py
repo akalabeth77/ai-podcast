@@ -123,6 +123,43 @@ class CallLLMTests(unittest.TestCase):
             gen.call_llm("p", providers=[])
 
 
+class ClaudeCodeTests(unittest.TestCase):
+    CLAUDE = {"name": "Claude", "kind": "claude_code", "bin": "claude", "models": ["sonnet"]}
+
+    def test_claude_first_then_gemini_on_failure(self):
+        FakeOpenAI.calls = []
+        FakeOpenAI.script = {"gemini-2.5-flash": LONG_SCRIPT}
+        with mock.patch.object(gen, "OpenAI", FakeOpenAI), \
+             mock.patch.object(gen, "claude_code_complete",
+                               side_effect=gen.ClaudeCodeError("limit")) as cc:
+            _, used = gen.call_llm("p", validate=lambda t: gen.parse_script_output(t, 1),
+                                   providers=[self.CLAUDE, PROVIDERS[0]], retry_delays=(0,))
+        self.assertEqual(cc.call_count, 2)  # pôvodný pokus + 1 opakovanie
+        self.assertEqual(used, "Gemini/gemini-2.5-flash")
+
+    def test_claude_success(self):
+        with mock.patch.object(gen, "claude_code_complete", return_value=LONG_SCRIPT):
+            _, used = gen.call_llm("p", providers=[self.CLAUDE], retry_delays=())
+        self.assertEqual(used, "Claude/sonnet")
+
+    def test_cli_json_error_raises(self):
+        proc = SimpleNamespace(returncode=1, stderr="",
+                               stdout='{"is_error": true, "result": "usage limit reached"}')
+        with mock.patch.object(gen.subprocess, "run", return_value=proc):
+            with self.assertRaises(gen.ClaudeCodeError) as ctx:
+                gen.claude_code_complete("claude", "sonnet", "p")
+        self.assertIn("usage limit", str(ctx.exception))
+
+    def test_provider_added_only_with_token_and_binary(self):
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "t", "GEMINI_API_KEY": "g"},
+                             clear=True), \
+             mock.patch.object(gen.shutil, "which", return_value="/usr/bin/claude"):
+            self.assertEqual([p["name"] for p in gen.get_llm_providers()], ["Claude", "Gemini"])
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "t"}, clear=True), \
+             mock.patch.object(gen.shutil, "which", return_value=None):
+            self.assertEqual(gen.get_llm_providers(), [])
+
+
 class ProvidersTests(unittest.TestCase):
     def test_only_configured_providers_are_used(self):
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "g"}, clear=True):

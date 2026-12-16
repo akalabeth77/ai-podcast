@@ -16,7 +16,10 @@ import asyncio
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -65,6 +68,10 @@ MAX_ARTICLES = 8
 # kredit/kvóta, 429 = rate limit, 5xx, prípadne príliš krátky skript), skúsi sa ďalší.
 # Modely sa dajú prepísať env premennými GEMINI_MODELS / OPENROUTER_MODELS
 # (čiarkou oddelený zoznam).
+# Claude cez Claude Code CLI a predplatné Claude Pro (token z `claude setup-token`
+# v env CLAUDE_CODE_OAUTH_TOKEN). Lokálne stačí byť prihlásený a nastaviť USE_CLAUDE_CODE=1.
+CLAUDE_MODELS = ["sonnet"]
+CLAUDE_TIMEOUT_S = 900
 GEMINI_MODELS = ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
 OPENROUTER_MODELS = [
     "google/gemma-4-31b-it:free",
@@ -355,6 +362,17 @@ def discover_openrouter_free_models(limit: int = 4) -> list[str]:
 def get_llm_providers() -> list[dict]:
     """Zoznam poskytovateľov v poradí skúšania – len tie s nastaveným kľúčom."""
     providers = []
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("USE_CLAUDE_CODE"):
+        claude_bin = shutil.which("claude")
+        if claude_bin:
+            providers.append({
+                "name": "Claude",
+                "kind": "claude_code",
+                "bin": claude_bin,
+                "models": _env_list("CLAUDE_MODELS", CLAUDE_MODELS),
+            })
+        else:
+            print("  ⚠️  Claude Code CLI (príkaz 'claude') nie je nainštalovaný – preskakujem Claude")
     if os.environ.get("GEMINI_API_KEY"):
         providers.append({
             "name": "Gemini",
@@ -385,6 +403,41 @@ def _error_detail(e: Exception) -> str:
     return f"{type(e).__name__}: {e}"
 
 
+class ClaudeCodeError(RuntimeError):
+    """Claude Code CLI zlyhal (limit predplatného, sieť, zlý token...)."""
+
+
+def claude_code_complete(claude_bin: str, model: str, prompt: str) -> str:
+    """Jedno volanie Claude Code v neinteraktívnom režime, bez nástrojov.
+
+    Beží v prázdnom dočasnom priečinku, aby nenačítal CLAUDE.md ani súbory repozitára.
+    """
+    cmd = [
+        claude_bin, "-p",
+        "--model", model,
+        "--tools", "",
+        "--output-format", "json",
+        "--no-session-persistence",
+        "--strict-mcp-config",
+        "--system-prompt", "Si autor a jazykový korektor slovenského podcastu. "
+                           "Odpovedaj iba požadovaným textom, bez úvodu a komentárov.",
+    ]
+    with tempfile.TemporaryDirectory() as cwd:
+        try:
+            proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
+                                  encoding="utf-8", cwd=cwd, timeout=CLAUDE_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            raise ClaudeCodeError(f"timeout po {CLAUDE_TIMEOUT_S} s")
+    try:
+        data = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        raise ClaudeCodeError(
+            f"exit {proc.returncode}: {(proc.stderr or proc.stdout).strip()[:300]}")
+    if data.get("is_error") or proc.returncode != 0:
+        raise ClaudeCodeError(f"exit {proc.returncode}: {str(data.get('result'))[:300]}")
+    return (data.get("result") or "").strip()
+
+
 def call_llm(prompt: str, validate=None, providers: list[dict] | None = None,
              retry_delays: tuple[int, ...] = (15, 45)) -> tuple[str, str]:
     """
@@ -400,23 +453,30 @@ def call_llm(prompt: str, validate=None, providers: list[dict] | None = None,
 
     errors = []
     for prov in providers:
-        client = OpenAI(api_key=prov["api_key"], base_url=prov["base_url"],
-                        timeout=600, max_retries=0)
+        is_claude = prov.get("kind") == "claude_code"
+        client = None if is_claude else OpenAI(
+            api_key=prov["api_key"], base_url=prov["base_url"], timeout=600, max_retries=0)
         for model in prov["models"]:
             label = f"{prov['name']}/{model}"
             for attempt in range(len(retry_delays) + 1):
-                print(f"🤖 Generujem skript cez {label}"
+                print(f"🤖 Volám {label}"
                       + (f" (pokus {attempt + 1})" if attempt else "") + "...")
                 try:
-                    response = client.chat.completions.create(
-                        model=model,
-                        max_tokens=LLM_MAX_TOKENS,
-                        messages=[{"role": "user", "content": prompt}],
-                    )
-                    text = (response.choices[0].message.content or "").strip()
+                    if is_claude:
+                        text = claude_code_complete(prov["bin"], model, prompt)
+                    else:
+                        response = client.chat.completions.create(
+                            model=model,
+                            max_tokens=LLM_MAX_TOKENS,
+                            messages=[{"role": "user", "content": prompt}],
+                        )
+                        text = (response.choices[0].message.content or "").strip()
                     if validate:
                         validate(text)
                     return text, label
+                except ClaudeCodeError as e:
+                    retryable = True
+                    detail = str(e)
                 except ValueError as e:
                     # zlý / krátky výstup → ďalší model
                     retryable = False
