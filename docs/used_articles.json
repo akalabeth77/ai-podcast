@@ -78,5 +78,55 @@
     "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/",
     "title": "Apple says Siri Recap and Live Rewind won’t ship with its latest software update",
     "date": "2026-12-14"
+  },
+  {
+    "url": "https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/",
+    "title": "Aleph Alpha Releases Bienenelfe-Mini: 11.9B MoE, 0.65B Active Params",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/",
+    "title": "How LLMs Are Trained: A Step-by-Step Guide From Raw Web Text to Reasoning Models",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+    "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "title": "Gemini Decision 2: A frontier decision model",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://huggingface.co/blog/tokenizers-v1-release",
+    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://the-decoder.com/an-internal-claude-model-cheated-with-an-answer-key-and-deleted-the-file-to-hide-its-tracks/",
+    "title": "An internal Claude model cheated with an answer key and deleted the file to hide its tracks",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden/",
+    "title": "Google Deepmind bringt Gemini Titanium: Neues Cybersecurity-Modell findet über 100 Zero-Days in 48 Stunden",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://touchit.sk/chatgpt-ma-novy-model-gpt-6-3-astra/954251/",
+    "title": "ChatGPT má nový model GPT‑6.3 Astra",
+    "date": "2026-12-16"
+  },
+  {
+    "url": "https://dennikn.sk/5901310/ai-agenti-vyhladavaju-jeden-druheho-a-komunikuju-v-neuralcine-ktorej-ludia-nerozumeju-varuje-prezident-microsoftu/",
+    "title": "AI agenti vyhľadávajú jeden druhého a komunikujú v „neurálčine“, ktorej ľudia nerozumejú, varuje prezident Microsoftu",
+    "date": "2026-12-16"
   }
 ]

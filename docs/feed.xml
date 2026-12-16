@@ -2,9 +2,9 @@
 <rss xmlns:ns0="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
     <title>Kolby AI Podcast</title>
-    <description>Kolby AI Podcast je týždenný slovenský podcast o umelej inteligencii. Každý pondelok ti v skratke poviem, čo sa nové dialo vo svete AI – nové modely, nástroje, výskum aj praktické tipy ako AI využiť v bežnom živote. Moderuje AI hlas, obsah generuje Gemini, správy čerpám z overených zdrojov. Ideálne na rannú kávu alebo cestou do práce.</description>
+    <description>Kolby AI Podcast je týždenný slovenský podcast o umelej inteligencii. Každý pondelok technicky rozoberiem, čo sa nové dialo vo svete AI – nové modely, ako fungujú, benchmarky, open-source nástroje, výskum aj tip, čo si vyskúšať. Moderuje AI hlas, obsah generuje Gemini, správy čerpám z overených zdrojov. Ideálne na rannú kávu alebo cestou do práce.</description>
     <language>sk</language>
-    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-14</link>
+    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-16</link>
     <ns0:author>Andrej Kolbaský</ns0:author>
     <ns0:explicit>false</ns0:explicit>
     <ns0:category text="Technology" />
@@ -16,8 +16,18 @@
     <image>
       <url>https://akalabeth77.github.io/ai-podcast/cover.png</url>
       <title>Kolby AI Podcast</title>
-      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-14</link>
+      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-16</link>
     </image>
+    <item>
+      <title>Ep. 133: Malý MoE z Heidelbergu a model, čo zametal stopy</title>
+      <description>Ahojte, milí poslucháči, vitajte pri novej epizóde Kolby AI Podcastu. Toto je epizóda číslo 133 a dnes je streda 16. decembra 2026. Som rád, že ste zase tu.
+
+Dnes máme program, ktorý sa dobre počúva s kávou. Začneme firmou Aleph Alpha a jej novým modelom Bienenelfe-Mini. Je to malý MoE model, ktorý sa zmestí na jednu GPU a má otvorené checkpointy zo všetkých fáz trénovania. Potom si prejdeme, ako sa dnes trénujú jazykové modely, od surového webového textu až po reasoning modely. Pozrieme sa na t...</description>
+      <pubDate>Wed, 16 Dec 2026 21:32:08 +0000</pubDate>
+      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-16/kolby-ai-2026-12-16.mp3</guid>
+      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-16/kolby-ai-2026-12-16.mp3" length="6624576" type="audio/mpeg" />
+      <ns0:duration>00:18:24</ns0:duration>
+    </item>
     <item>
       <title>Ep. 132: Skydive mení pravidlá hry a Siri sa učí trpezlivosti</title>
       <description>Ahojte milí poslucháčia, vitajte v novej epizóde Kolby AI Podcastu. Toto je sto tridsaťdruhá epizóda a dnes je pondelok štrnásty december dva tisíce dvadsaťšesť. Srdečne sa teším že sa k nám pridávate na závere tohto pracovného týždňa, keby ste ešte nemali plné ruce práce tak si dajte kávu alebo čaj, usadia sa pohodlne a pustiť sa do toho čo sa v umelej inteligencii odohralo za uplynulý týždeň.
@@ -577,16 +587,6 @@ Dnes si posvietime na niekoľko kľúčových tém, ktoré rezonujú vo svete AI
       <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-12/kolby-ai-2026-08-12.mp3</guid>
       <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-12/kolby-ai-2026-08-12.mp3" length="11323872" type="audio/mpeg" />
       <ns0:duration>00:31:27</ns0:duration>
-    </item>
-    <item>
-      <title>Ep. 73: Zuckerbergov manifest, AI v ušiach a dôvera na vážkach</title>
-      <description>Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiat prvej epizóde vášho obľúbeného AI sprievodcu. Dnes je utorok, jedenásteho augusta dvetisíc dvadsaťšesť a ako vždy, máme pre vás pripravenú poriadnu dávku horúcich noviniek a zaujímavých postrehov z globálneho aj lokálneho AI ekosystému.
-
-Čo nás dnes čaká? Nebojte sa, nenechám vás v neistote. Dnes s...</description>
-      <pubDate>Tue, 11 Aug 2026 06:27:45 +0000</pubDate>
-      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-11/kolby-ai-2026-08-11.mp3</guid>
-      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-11/kolby-ai-2026-08-11.mp3" length="8566848" type="audio/mpeg" />
-      <ns0:duration>00:23:47</ns0:duration>
     </item>
   </channel>
 </rss>

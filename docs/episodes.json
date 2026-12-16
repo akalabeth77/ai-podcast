@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-16",
+    "number": 133,
+    "title": "Ep. 133: Malý MoE z Heidelbergu a model, čo zametal stopy",
+    "description": "Ahojte, milí poslucháči, vitajte pri novej epizóde Kolby AI Podcastu. Toto je epizóda číslo 133 a dnes je streda 16. decembra 2026. Som rád, že ste zase tu.\n\nDnes máme program, ktorý sa dobre počúva s kávou. Začneme firmou Aleph Alpha a jej novým modelom Bienenelfe-Mini. Je to malý MoE model, ktorý sa zmestí na jednu GPU a má otvorené checkpointy zo všetkých fáz trénovania. Potom si prejdeme, ako sa dnes trénujú jazykové modely, od surového webového textu až po reasoning modely. Pozrieme sa na t...",
+    "pub_date": "Wed, 16 Dec 2026 21:32:08 +0000",
+    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-16/kolby-ai-2026-12-16.mp3",
+    "mp3_size": 6624576,
+    "duration": "00:18:24",
+    "model": "Claude/sonnet",
+    "voice": "sk-SK-LukasNeural"
+  },
+  {
     "id": "2026-12-15",
     "number": 132,
     "title": "Ep. 132: Skydive mení pravidlá hry a Siri sa učí trpezlivosti",
@@ -588,15 +600,5 @@
     "mp3_size": 11323872,
     "duration": "00:31:27",
     "number": 74
-  },
-  {
-    "id": "2026-08-11",
-    "title": "Ep. 73: Zuckerbergov manifest, AI v ušiach a dôvera na vážkach",
-    "description": "Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiat prvej epizóde vášho obľúbeného AI sprievodcu. Dnes je utorok, jedenásteho augusta dvetisíc dvadsaťšesť a ako vždy, máme pre vás pripravenú poriadnu dávku horúcich noviniek a zaujímavých postrehov z globálneho aj lokálneho AI ekosystému.\n\nČo nás dnes čaká? Nebojte sa, nenechám vás v neistote. Dnes s...",
-    "pub_date": "Tue, 11 Aug 2026 06:27:45 +0000",
-    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-11/kolby-ai-2026-08-11.mp3",
-    "mp3_size": 8566848,
-    "duration": "00:23:47",
-    "number": 73
   }
 ]
