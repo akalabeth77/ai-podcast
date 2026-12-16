@@ -39,8 +39,8 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 PODCAST_TITLE = "Kolby AI Podcast"
 PODCAST_DESCRIPTION = (
     "Kolby AI Podcast je týždenný slovenský podcast o umelej inteligencii. "
-    "Každý pondelok ti v skratke poviem, čo sa nové dialo vo svete AI – nové modely, "
-    "nástroje, výskum aj praktické tipy ako AI využiť v bežnom živote. "
+    "Každý pondelok technicky rozoberiem, čo sa nové dialo vo svete AI – nové modely, "
+    "ako fungujú, benchmarky, open-source nástroje, výskum aj tip, čo si vyskúšať. "
     "Moderuje AI hlas, obsah generuje Gemini, správy čerpám z overených zdrojov. "
     "Ideálne na rannú kávu alebo cestou do práce."
 )
@@ -96,30 +96,66 @@ USED_ARTICLES_FILE = Path("./docs/used_articles.json")
 #  RSS FEEDY – zdroje AI noviniek
 # ─────────────────────────────────────────────────────────────
 
+# (url, váha) – váha zvýhodní technické zdroje pri výbere. Overené 16. 12. 2026.
 AI_NEWS_FEEDS = [
-    # Technologické médiá – svet
-    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "https://techcrunch.com/category/artificial-intelligence/feed/",
-    "https://arstechnica.com/tag/ai/feed/",
-    # Priamo od AI spoločností
-    "https://openai.com/blog/rss.xml",
-    "https://www.anthropic.com/rss.xml",
-    "https://huggingface.co/blog/feed.xml",
-    # Komunita
-    "https://hnrss.org/newest?q=LLM+AI+GPT+Claude&points=100",
-    # MIT Technology Review
-    "https://www.technologyreview.com/feed/",
-    # EU / európska perspektíva
-    "https://www.euractiv.com/sections/digital/feed/",
-    "https://sciencebusiness.net/feed",
+    # Priamo od AI labov – nové modely, výskum
+    ("https://openai.com/news/rss.xml", 2),   # veľa zákazníckych príbehov → nižšia váha
+    ("https://deepmind.google/blog/rss.xml", 3),
+    ("https://huggingface.co/blog/feed.xml", 3),
+    # Technické médiá a blogy
+    ("https://the-decoder.com/feed/", 2),
+    ("https://www.marktechpost.com/feed/", 2),
+    ("https://simonwillison.net/atom/everything/", 2),
+    ("https://latent.space/feed", 2),
+    ("https://www.interconnects.ai/feed", 2),
+    ("https://arstechnica.com/tag/ai/feed/", 1),
+    # Všeobecné tech médiá – veľké správy, ale aj veľa biznisu a súdov
+    ("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", 0),
+    ("https://techcrunch.com/category/artificial-intelligence/feed/", 0),
 ]
 
-# Feedy špeciálne pre EU/SK sekciu
+# Európa a Slovensko – všeobecné feedy, berú sa len články o AI (AI_TOPIC_RE)
 EU_SK_FEEDS = [
-    "https://www.euractiv.com/sections/digital/feed/",
-    "https://sciencebusiness.net/feed",
-    "https://www.euractiv.com/sections/data-protection/feed/",
+    ("https://dennikn.sk/tema/umela-inteligencia/feed/", 2),
+    ("https://touchit.sk/feed/", 2),
+    ("https://www.forbes.sk/feed/", 1),
+    ("https://www.euractiv.com/feed/", 0),
+    ("https://digital-strategy.ec.europa.eu/en/rss.xml", 0),
 ]
+
+# Max. článkov z jedného zdroja v epizóde (aby jeden blog neprevalcoval ostatné)
+MAX_PER_SOURCE = 2
+
+AI_TOPIC_RE = re.compile(
+    r"\bAI\b|umel\w* inteligenc|artificial intelligence|\bLLM|ChatGPT|OpenAI|Anthropic|"
+    r"Claude|Gemini|Mistral|DeepSeek|Llama|Copilot|če?t ?bot|chatbot|jazykov\w* model|"
+    r"language model|strojov\w* učen|machine learning|neurón|neural|Nvidia|\bGPU",
+    re.IGNORECASE,
+)
+
+# Technické témy dostanú plus, právne/politické mínus – podcast má byť technický.
+TECH_KEYWORDS = [
+    "model", "open-source", "open source", "open-weight", "weights", "benchmark",
+    "parameter", "inference", "training", "fine-tun", "gpu", "chip", "architecture",
+    "agent", "api", "release", "launch", "paper", "research", "context window",
+    "reasoning", "transformer", "diffusion", "robot", "coding", "token", "dataset",
+    "multimodal", "latency", "quantiz", "distill", "rl ", "reinforcement", "sdk",
+    "tool", "llm", "vydal", "predstavil", "nový model", "výskum",
+]
+LEGAL_KEYWORDS = [
+    "lawsuit", "sue", "sued", "court", "judge", "ruling", "settlement", "regulat",
+    "legislat", " law", "bill ", "senate", "congress", "lawmaker", "antitrust",
+    "copyright", "policy", "ban ", "fine ", "fined", "watchdog", "attorney general",
+    "lobby", "election", "súd", "žalob", "zákon", "regulác", "pokut", "parlament",
+]
+
+
+def score_article(article: dict, source_weight: int = 0) -> int:
+    """Technickosť článku: + technické kľúčové slová a váha zdroja, − právo a politika."""
+    text = f" {article['title']} {article['summary'][:400]} ".lower()
+    tech = sum(k in text for k in TECH_KEYWORDS)
+    legal = sum(k in text for k in LEGAL_KEYWORDS)
+    return 2 * source_weight + min(tech, 5) - 2 * min(legal, 3)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -168,15 +204,27 @@ def clean_markdown(text: str) -> str:
 #  KROK 1: Stiahni novinky
 # ─────────────────────────────────────────────────────────────
 
-def _parse_feed_articles(feed_urls: list[str], max_per_feed: int = 5, max_age_days: int = 7) -> list[dict]:
-    """Pomocná funkcia – stiahne a vyčistí články zo zoznamu feedov."""
+def _parse_feed_articles(feeds: list[tuple[str, int]], max_per_feed: int = 15,
+                         max_age_days: int = 7, topic_re: re.Pattern | None = None) -> list[dict]:
+    """Stiahne články zo zoznamu (url, váha), najnovšie prvé, a ohodnotí ich technickosť."""
     today = datetime.now(timezone.utc).date()
     articles = []
-    for feed_url in feed_urls:
+    for feed_url, weight in feeds:
         try:
-            feed = feedparser.parse(feed_url, agent="AI-Podcast-Bot/1.0")
-            for entry in feed.entries[:max_per_feed]:
-                pub = entry.get("published_parsed") or entry.get("updated_parsed")
+            feed = feedparser.parse(feed_url, agent="Mozilla/5.0 (compatible; AI-Podcast-Bot/1.0)")
+            if not feed.entries:
+                print(f"  ⚠️  Prázdny feed (HTTP {feed.get('status', '?')}): {feed_url}")
+
+            def pub_of(entry):
+                return entry.get("published_parsed") or entry.get("updated_parsed")
+
+            # Niektoré feedy nie sú zoradené od najnovšieho
+            entries = sorted(feed.entries, key=lambda e: tuple(pub_of(e) or ()), reverse=True)
+            taken = 0
+            for entry in entries:
+                if taken >= max_per_feed:
+                    break
+                pub = pub_of(entry)
                 if pub:
                     pub_date = datetime(*pub[:6], tzinfo=timezone.utc).date()
                     if (today - pub_date).days > max_age_days:
@@ -185,16 +233,40 @@ def _parse_feed_articles(feed_urls: list[str], max_per_feed: int = 5, max_age_da
                 summary = entry.get("summary", "") or entry.get("description", "")
                 summary = re.sub(r"<[^>]+>", " ", summary).strip()
                 summary = re.sub(r"\s+", " ", summary)[:800]
-                if title and len(title) > 10:
-                    articles.append({
-                        "title": title,
-                        "summary": summary,
-                        "url": entry.get("link", ""),
-                        "source": feed.feed.get("title", feed_url),
-                    })
+                if not title or len(title) <= 10:
+                    continue
+                if topic_re and not topic_re.search(f"{title} {summary[:300]}"):
+                    continue
+                article = {
+                    "title": title,
+                    "summary": summary,
+                    "url": entry.get("link", ""),
+                    "source": feed.feed.get("title", feed_url),
+                }
+                article["score"] = score_article(article, weight)
+                articles.append(article)
+                taken += 1
         except Exception as e:
             print(f"  ⚠️  Chyba pri {feed_url}: {e}")
     return articles
+
+
+def select_articles(articles: list[dict], limit: int,
+                    max_per_source: int = MAX_PER_SOURCE, min_score: int | None = None) -> list[dict]:
+    """Vyberie najtechnickejšie články, najviac max_per_source z jedného zdroja.
+    Poradie vstupu (najnovšie prvé v rámci feedu) rozhoduje pri rovnakom skóre."""
+    ranked = sorted(articles, key=lambda a: -a.get("score", 0))
+    chosen, per_source = [], {}
+    for a in ranked:
+        if min_score is not None and a.get("score", 0) < min_score:
+            break
+        if per_source.get(a["source"], 0) >= max_per_source:
+            continue
+        chosen.append(a)
+        per_source[a["source"]] = per_source.get(a["source"], 0) + 1
+        if len(chosen) == limit:
+            break
+    return chosen
 
 
 def _deduplicate(articles: list[dict]) -> list[dict]:
@@ -274,18 +346,25 @@ def fetch_todays_ai_news(max_articles: int = MAX_ARTICLES, used: set[str] | None
     articles = _deduplicate(_parse_feed_articles(AI_NEWS_FEEDS))
     if used:
         articles = _filter_used(articles, used)
-    print(f"  ✅ Nájdených {len(articles)} nových článkov, vyberám top {max_articles}")
-    return articles[:max_articles]
+    chosen = select_articles(articles, max_articles)
+    print(f"  ✅ Nájdených {len(articles)} nových článkov, vyberám {len(chosen)} najtechnickejších:")
+    for a in chosen:
+        print(f"     [{a['score']:+d}] {a['source'][:25]}: {a['title'][:80]}")
+    return chosen
 
 
 def fetch_eu_sk_news(max_articles: int = 3, used: set[str] | None = None) -> list[dict]:
     """Stiahne novinky o AI zo zdrojov zameraných na EÚ/Slovensko."""
     print("🇪🇺 Sťahujem EÚ/SK AI novinky...")
-    articles = _deduplicate(_parse_feed_articles(EU_SK_FEEDS, max_per_feed=5, max_age_days=7))
+    articles = _deduplicate(_parse_feed_articles(EU_SK_FEEDS, max_per_feed=30,
+                                                 topic_re=AI_TOPIC_RE))
     if used:
         articles = _filter_used(articles, used)
-    print(f"  ✅ Nájdených {len(articles)} nových EÚ/SK článkov, vyberám top {max_articles}")
-    return articles[:max_articles]
+    chosen = select_articles(articles, max_articles, max_per_source=1, min_score=3)
+    print(f"  ✅ Nájdených {len(articles)} nových EÚ/SK AI článkov, vyberám {len(chosen)}:")
+    for a in chosen:
+        print(f"     [{a['score']:+d}] {a['source'][:25]}: {a['title'][:80]}")
+    return chosen
 
 
 def get_episode_number(episodes: list[dict], date_str: str) -> int:
@@ -629,12 +708,21 @@ Ak sa niektorá dnešná správa týka rovnakej témy, preskoč ju, alebo spome�
     prompt = f"""Si moderátor slovenského podcastu "Kolby AI Podcast". Hovoríš za seba, v mužskom rode, si Slovák a hovoríš prirodzenou spisovnou slovenčinou.
 Napíš skript epizódy číslo {episode_number}. Dnes je {today_sk}. Podcast vychádza raz týždenne.
 
+PUBLIKUM: Technicky zdatní poslucháči – vývojári, IT ľudia a nadšenci, ktorí AI denne používajú. Poznajú pojmy ako model, token, API, fine-tuning či GPU, netreba im ich vysvetľovať. Chcú vedieť, ako veci fungujú a čo si z toho môžu sami vyskúšať.
+
 ŠTRUKTÚRA (v tomto poradí):
 1. ÚVOD: Pozdrav, predstav Kolby AI Podcast a epizódu číslo {episode_number}, povedz dátum presne takto: "{today_sk}". Krátko vymenuj, o čom dnes bude reč.
-2. SVETOVÉ AI SPRÁVY: Prejdi každú správu zo zoznamu "DNEŠNÉ SPRÁVY" zvlášť. Vysvetli, o čo ide, prečo je to dôležité pre bežného človeka, a pridaj vlastný názor.
-3. EÚ A SLOVENSKO: Správy zo zoznamu "EÚ / SLOVENSKO SPRÁVY" – regulácia, financovanie, dopady na nás. Doplň kontext.
-4. PRAKTICKÝ TIP: Jeden konkrétny tip, ako využiť AI v praxi, s jednoduchým postupom krok za krokom.
-5. ZÁVER: Jedna veta ku každej téme, rozlúčka a pozvanie na budúci pondelok.
+2. SVETOVÉ AI SPRÁVY: Prejdi každú správu zo zoznamu "DNEŠNÉ SPRÁVY" zvlášť. Ide o technickú show, preto pri každej správe:
+   - vysvetli, ako to technicky funguje: architektúra, veľkosť modelu a počet parametrov, kontextové okno, spôsob trénovania, čo je na prístupe nové oproti predchádzajúcemu stavu,
+   - uveď konkrétne čísla a výsledky benchmarkov, ak sú v zdroji, a povedz, čo daný benchmark meria a nakoľko mu veriť,
+   - povedz, či a ako si to poslucháč môže vyskúšať: open-weight alebo nie, licencia, API, cena, potrebný hardvér,
+   - pridaj vlastný technický názor: kde vidíš prínos, limity, slabé miesta.
+   Nevymýšľaj si čísla ani detaily, ktoré v zdroji nie sú. Ak niečo nevieš, povedz to.
+3. EURÓPA A SLOVENSKO: Krátko správy zo zoznamu "EÚ / SLOVENSKO SPRÁVY". Uprednostni technológie, európske a slovenské modely, firmy a projekty. Ak zoznam chýba alebo je prázdny, túto sekciu vynechaj.
+4. TECHNICKÝ TIP TÝŽDŇA: Jeden konkrétny tip pre technických ľudí, napríklad nástroj, knižnica, model na lokálne spustenie, technika promptovania alebo pracovný postup. Popíš postup krok za krokom tak, aby sa dal zopakovať.
+5. ZÁVER: Jedna veta ku každej téme, rozlúčka a pozvanie na budúci týždeň.
+
+TÉMY: Podcast je technický, nie právny. Súdne spory, regulácie, zákony a politiku spomeň najviac jednou-dvomi vetami, a to len vtedy, ak majú priamy dopad na technológiu alebo na to, čo môžu poslucháči používať.
 
 JAZYK – najdôležitejšie pravidlá:
 - Píš správnou slovenčinou: dbaj na skloňovanie, rod a zhodu. Nepoužívaj češtinu ani čechizmy.
@@ -646,8 +734,8 @@ JAZYK – najdôležitejšie pravidlá:
 - ČÍSLA píš číslicami (15 %, 2,5 miliardy, rok 2026), syntéza ich prečíta správne. Neprepisuj ich na slová.
 
 ŠTÝL:
-- Hovorovo, ako keď rozprávaš kamarátovi pri káve, ale bez vaty a opakovania toho istého.
-- Technické pojmy vysvetľuj jednoducho, analógiu použi, len keď naozaj pomáha.
+- Hovorovo, ako keď rozprávaš kolegovi z IT pri káve, ale bez vaty a opakovania toho istého.
+- Choď do hĺbky, nie do šírky. Bežné pojmy nevysvetľuj, nové alebo zložité koncepty vysvetli stručne a presne. Analógie len výnimočne.
 - Plynulé prechody medzi témami.
 - Pokry každú tému, ktorú v úvode spomenieš. Záver píš až po všetkých témach.
 - DĹŽKA: približne 2500 až 3200 slov.

@@ -225,6 +225,35 @@ class LanguageTests(unittest.TestCase):
         self.assertEqual(gen.get_today_sk(d), "utorok 15. decembra 2026")
 
 
+class SelectionTests(unittest.TestCase):
+    def art(self, title, source="S", weight=0):
+        a = {"title": title, "summary": "", "url": title, "source": source}
+        a["score"] = gen.score_article(a, weight)
+        return a
+
+    def test_technical_beats_legal(self):
+        tech = self.art("New open-weight model tops coding benchmark")
+        legal = self.art("Judge rules in copyright lawsuit against AI firm")
+        self.assertGreater(tech["score"], legal["score"])
+        self.assertEqual(gen.select_articles([legal, tech], 1), [tech])
+
+    def test_max_per_source(self):
+        arts = [self.art(f"New model release {i}", source="Blog") for i in range(4)]
+        arts.append(self.art("Other source item", source="Other"))
+        chosen = gen.select_articles(arts, 5, max_per_source=2)
+        self.assertEqual([a["source"] for a in chosen].count("Blog"), 2)
+        self.assertEqual(len(chosen), 3)
+
+    def test_min_score(self):
+        weak = self.art("Something happened")
+        self.assertEqual(gen.select_articles([weak], 3, min_score=3), [])
+
+    def test_ai_topic_filter(self):
+        self.assertTrue(gen.AI_TOPIC_RE.search("Google spúšťa Gemini Agent"))
+        self.assertTrue(gen.AI_TOPIC_RE.search("Umelá inteligencia v školách"))
+        self.assertFalse(gen.AI_TOPIC_RE.search("HONOR prinesie nové hodinky"))
+
+
 class ProofreadTests(unittest.TestCase):
     SCRIPT = " ".join(["slovo"] * 1000)
 
