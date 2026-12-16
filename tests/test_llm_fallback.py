@@ -165,6 +165,50 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(title, "Ep. 42: Brusel reguluje")
         self.assertFalse(script.startswith("NAZOV"))
 
+    def test_english_sentence_is_rejected(self):
+        text = ("NAZOV: Ep. 1: X\n\n" + " ".join(["slovo"] * 2100)
+                + ". Whether you are commuting to work or just relaxing, this is for you.")
+        with self.assertRaises(ValueError):
+            gen.parse_script_output(text, 1)
+
+
+class LanguageTests(unittest.TestCase):
+    def test_english_terms_in_slovak_are_allowed(self):
+        text = ("OpenAI vydal nový update pre ChatGPT a na GitHube sú nové benchmarky. "
+                "To je to, čo my potrebujeme pri fine-tuningu a open source modeloch.")
+        self.assertEqual(gen.find_english_sentences(text), [])
+
+    def test_whole_english_sentence_found(self):
+        text = "Ahojte. Whether you are commuting to work, this is the show for you."
+        self.assertEqual(len(gen.find_english_sentences(text)), 1)
+
+    def test_date_in_slovak(self):
+        from datetime import datetime
+        d = datetime(2026, 12, 15, tzinfo=gen.LOCAL_TZ)
+        self.assertEqual(gen.get_today_sk(d), "utorok 15. decembra 2026")
+
+
+class ProofreadTests(unittest.TestCase):
+    SCRIPT = " ".join(["slovo"] * 1000)
+
+    def test_returns_corrected_text(self):
+        fixed = " ".join(["opravené"] * 1000)
+        with mock.patch.object(gen, "call_llm",
+                               side_effect=lambda p, validate: (validate(fixed), (fixed, "G/m"))[1]):
+            self.assertEqual(gen.proofread_script(self.SCRIPT), fixed)
+
+    def test_truncated_correction_is_rejected(self):
+        short = " ".join(["slovo"] * 500)
+        def fake(prompt, validate):
+            validate(short)
+        with mock.patch.object(gen, "call_llm", side_effect=fake):
+            with self.assertRaises(ValueError):
+                gen.proofread_script(self.SCRIPT)
+
+    def test_llm_failure_keeps_original(self):
+        with mock.patch.object(gen, "call_llm", side_effect=gen.LLMError("down")):
+            self.assertEqual(gen.proofread_script(self.SCRIPT), self.SCRIPT)
+
 
 if __name__ == "__main__":
     unittest.main()

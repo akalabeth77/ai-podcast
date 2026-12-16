@@ -4,8 +4,8 @@ Týždenný AI Podcast Generátor
 -----------------------------
 Každý pondelok:
 1. Stiahne najnovšie AI novinky z RSS feedov
-2. Vygeneruje podcast skript cez Claude API (Haiku - veľmi lacné)
-3. Skonvertuje text na reč cez edge-tts (ZADARMO, slovenský hlas)
+2. Vygeneruje podcast skript cez Gemini a nechá ho jazykovo skontrolovať (2. prechod)
+3. Skonvertuje text na reč cez edge-tts (ZADARMO, mužský slovenský hlas)
 4. Uloží MP3 a aktualizuje RSS feed pre Spotify
 
 Prerekvizity:
@@ -21,6 +21,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import edge_tts
 import feedparser
@@ -45,9 +46,14 @@ PODCAST_AUTHOR = "Andrej Kolbaský"
 PODCAST_EMAIL = "andrej.kolbasky@gmail.com"
 PODCAST_IMAGE_URL = "https://akalabeth77.github.io/ai-podcast/cover.png"
 
-# Slovenský hlas (edge-tts): Lukáš alebo Viktória
-# Všetky dostupné hlasy: edge-tts --list-voices | grep sk-SK
-TTS_VOICE = "sk-SK-ViktoriaNeural"  # sk-SK-LukasNeural momentálne vracia NoAudioReceived
+# Hlasy (edge-tts) v poradí skúšania – ak prvý zlyhá na celej epizóde, použije sa ďalší.
+# Prepísať sa dá env premennou TTS_VOICES (čiarkou oddelený zoznam).
+# Všetky dostupné hlasy: edge-tts --list-voices | grep -E "sk-SK|Multilingual"
+TTS_VOICES = ["sk-SK-LukasNeural", "sk-SK-ViktoriaNeural"]
+
+# Všetky dátumy (názov súboru, deň v skripte, ID epizódy) sa počítajú v tomto pásme –
+# GitHub runner beží v UTC a cron často mešká až za polnoc.
+LOCAL_TZ = ZoneInfo("Europe/Bratislava")
 
 # Tempo reči: +0% = normálne, +10% = rýchlejšie, -10% = pomalšie
 TTS_RATE = "+5%"
@@ -59,7 +65,7 @@ MAX_ARTICLES = 8
 # kredit/kvóta, 429 = rate limit, 5xx, prípadne príliš krátky skript), skúsi sa ďalší.
 # Modely sa dajú prepísať env premennými GEMINI_MODELS / OPENROUTER_MODELS
 # (čiarkou oddelený zoznam).
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+GEMINI_MODELS = ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
 OPENROUTER_MODELS = [
     "google/gemma-4-31b-it:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -75,6 +81,7 @@ MIN_SCRIPT_WORDS = 2000
 OUTPUT_DIR = Path("./output")
 RSS_FILE = Path("./docs/feed.xml")   # GitHub Pages slúži z ./docs
 EPISODES_FILE = Path("./docs/episodes.json")
+SCRIPTS_DIR = Path("./docs/scripts")   # archív skriptov na spätnú kontrolu
 USED_ARTICLES_FILE = Path("./docs/used_articles.json")
 
 
@@ -113,13 +120,18 @@ EU_SK_FEEDS = [
 # ─────────────────────────────────────────────────────────────
 
 DAYS_SK = ["pondelok", "utorok", "streda", "štvrtok", "piatok", "sobota", "nedeľa"]
+MONTHS_SK_GEN = ["januára", "februára", "marca", "apríla", "mája", "júna", "júla",
+                 "augusta", "septembra", "októbra", "novembra", "decembra"]
 
-def get_today_sk() -> str:
-    """Vráti dnešný dátum vrátane dňa v týždni po slovensky."""
-    now = datetime.now()
-    day_name = DAYS_SK[now.weekday()]
-    date_part = now.strftime("%d. %m. %Y").lstrip("0").replace(". 0", ". ")
-    return f"{day_name}, {date_part}"
+
+def now_local() -> datetime:
+    return datetime.now(LOCAL_TZ)
+
+
+def get_today_sk(now: datetime | None = None) -> str:
+    """Dnešný dátum po slovensky, napr. 'pondelok 15. decembra 2026'."""
+    now = now or now_local()
+    return f"{DAYS_SK[now.weekday()]} {now.day}. {MONTHS_SK_GEN[now.month - 1]} {now.year}"
 
 
 def clean_markdown(text: str) -> str:
@@ -447,7 +459,75 @@ def parse_script_output(full_output: str, episode_number: int) -> tuple[str, str
         raise ValueError(
             f"Skript je príliš krátky: {word_count} slov (minimum {MIN_SCRIPT_WORDS})."
         )
+    english = find_english_sentences(script)
+    if english:
+        raise ValueError(f"Skript obsahuje anglické vety: {english[0][:120]!r}")
     return episode_title, script
+
+
+# Anglické gramatické slová – v slovenskom texte sa nevyskytujú, ani keď
+# obsahuje anglické termíny ("fine-tuning", "update"). Celá anglická veta ich má veľa.
+_EN_FUNCTION_WORDS = {
+    # pozor: nepridávať slová, ktoré existujú aj v slovenčine ("to", "my", "a")
+    "the", "and", "you", "are", "is", "of", "with", "that", "this", "we",
+    "our", "your", "for", "or", "it", "be", "have", "will", "just", "whether",
+    "what", "which", "from", "they", "their", "was", "were", "not", "can",
+}
+
+
+def find_english_sentences(text: str, min_hits: int = 4) -> list[str]:
+    """Vráti vety, ktoré vyzerajú ako celé anglické vety (nie len termíny)."""
+    found = []
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
+        words = re.findall(r"[a-zA-Z']+", sentence.lower())
+        if sum(w in _EN_FUNCTION_WORDS for w in words) >= min_hits:
+            found.append(sentence.strip())
+    return found
+
+
+def build_proofread_prompt(script: str) -> str:
+    return f"""Si skúsený slovenský jazykový korektor. Nižšie je skript podcastu, ktorý bude čítať syntéza reči.
+
+Oprav v ňom:
+- gramatiku: skloňovanie, rod, zhodu podmetu s prísudkom, správne tvary slovies a vidov,
+- čechizmy a slová, ktoré v slovenčine neexistujú,
+- diakritiku a preklepy,
+- interpunkciu: doplň čiarky podľa slovenských pravidiel, rozdeľ príliš dlhé súvetia na kratšie vety,
+- neprirodzené, doslovne preložené formulácie nahraď tým, ako by to povedal rodený Slovák.
+
+Nemeň:
+- obsah, fakty, poradie tém ani dĺžku – text neskracuj a nič nevynechávaj,
+- anglické odborné termíny a názvy produktov a firiem (ChatGPT, OpenAI, fine-tuning, update...), nechaj ich v pôvodnom anglickom pravopise.
+
+Celú anglickú vetu (nie termín) prelož do slovenčiny.
+Nepoužívaj markdown, odrážky ani zátvorky.
+
+Vráť IBA opravený text skriptu, bez úvodu, komentárov či vysvetliviek.
+
+SKRIPT:
+{script}"""
+
+
+def proofread_script(script: str) -> str:
+    """Druhý prechod cez LLM – jazyková korektúra. Pri zlyhaní vráti pôvodný skript."""
+    min_words = int(len(script.split()) * 0.85)
+
+    def validate(text: str) -> None:
+        text = clean_markdown(text)
+        if len(text.split()) < min_words:
+            raise ValueError(f"Korektúra skrátila text ({len(text.split())} < {min_words} slov).")
+        english = find_english_sentences(text)
+        if english:
+            raise ValueError(f"Korektúra obsahuje anglické vety: {english[0][:120]!r}")
+
+    print("✍️  Jazyková korektúra skriptu...")
+    try:
+        text, used = call_llm(build_proofread_prompt(script), validate=validate)
+    except LLMError as e:
+        print(f"  ⚠️  Korektúra zlyhala, použijem pôvodný skript: {e}")
+        return script
+    print(f"  ✅ Korektúra hotová ({used})")
+    return clean_markdown(text)
 
 
 def build_prompt(
@@ -482,53 +562,40 @@ EÚ / SLOVENSKO SPRÁVY (použi pre sekciu č. 3 nižšie):
     if recent_context:
         recent_section = f"""
 
-NEDÁVNO PREBRANÉ TÉMY (posledné {min(3, recent_context.count(chr(10)) + 1)} epizódy) – VYHNI SA OPAKOVANIU týchto tém:
+NEDÁVNO PREBRANÉ TÉMY (posledné epizódy) – VYHNI SA ich opakovaniu:
 {recent_context}
-Ak sa niektorý dnešný článok týka rovnakej témy ako vyššie, buď ho preskočь alebo ho spomeň len v kontexte nového vývoja oproti tomu, čo sme hovorili pred pár dňami."""
+Ak sa niektorá dnešná správa týka rovnakej témy, preskoč ju, alebo spomeň len to, čo je nové oproti minulej epizóde."""
 
-    prompt = f"""Si slovenský podcast moderátor pre show "Kolby AI Podcast".
-Napíš prirodzený, plynulý podcast skript v slovenčine. Dnes je {today_sk}. Toto je epizóda číslo {episode_number}.
+    prompt = f"""Si moderátor slovenského podcastu "Kolby AI Podcast". Hovoríš za seba, v mužskom rode, si Slovák a hovoríš prirodzenou spisovnou slovenčinou.
+Napíš skript epizódy číslo {episode_number}. Dnes je {today_sk}. Podcast vychádza raz týždenne.
 
-ŠTRUKTÚRA (dodržuj presne, v tomto poradí):
-1. ÚVOD: Pozdrav poslucháčov, predstav sa ako Kolby AI Podcast (epizóda {episode_number}), povedz dnešný dátum (deň aj dátum), zhrň ČO KONKRÉTNE dnes pokryjeme – vymenuj všetky témy zo svetových správ aj z EÚ/SK sekcie
-2. SVETOVÉ AI SPRÁVY (novinky uplynulého týždňa): Prejdi KAŽDÚ jednu novinku z "DNEŠNÉ SPRÁVY" zvlášť – vysvetli o čo ide, prečo je dôležitá pre bežného človeka, pridaj vlastný komentár a zaujímavú analógiu
-3. EÚ A SLOVENSKO V AI: Osobitná sekcia venovaná správam z Európskej únie a Slovenska v kontexte umelej inteligencie – regulácie, financovanie, dopady AI zákonov na nás, slovenské AI projekty a startupy. Použи správy z "EÚ / SLOVENSKO SPRÁVY" a doplň vlastným kontextom.
-4. PRAKTICKÝ TIP DŇA: Jeden konkrétny, použiteľný tip ako využiť AI v praxi na základe dnešných správ – s krokovým príkladom ako to urobiť
-5. ZÁVER: Stručné zhrnutie čo sme dnes prebrali (jedna veta ku každej téme), rozlúčka, pozvanie na budúci pondelok (epizódy vychádzajú raz týždenne)
+ŠTRUKTÚRA (v tomto poradí):
+1. ÚVOD: Pozdrav, predstav Kolby AI Podcast a epizódu číslo {episode_number}, povedz dátum presne takto: "{today_sk}". Krátko vymenuj, o čom dnes bude reč.
+2. SVETOVÉ AI SPRÁVY: Prejdi každú správu zo zoznamu "DNEŠNÉ SPRÁVY" zvlášť. Vysvetli, o čo ide, prečo je to dôležité pre bežného človeka, a pridaj vlastný názor.
+3. EÚ A SLOVENSKO: Správy zo zoznamu "EÚ / SLOVENSKO SPRÁVY" – regulácia, financovanie, dopady na nás. Doplň kontext.
+4. PRAKTICKÝ TIP: Jeden konkrétny tip, ako využiť AI v praxi, s jednoduchým postupom krok za krokom.
+5. ZÁVER: Jedna veta ku každej téme, rozlúčka a pozvanie na budúci pondelok.
 
-KRITICKÉ PRAVIDLÁ – porušenie je neprijateľné:
-- KOMPLETNOSŤ: Ak v úvode sľubuješ tému, MUSÍŠ ju pokryť. Záver píš AŽ po pokrytí každej témy. Nekonči predčasne.
-- DĹŽKA: Minimálne 3500 slov – nie kratšie. Každú tému rozvíjaj do hĺbky.
-- SPRÁVNY DEŇ: V celej epizóde používaj presný deň a dátum: {today_sk}. Nikdy nepíš nesprávny deň.
-- PLYNULOSŤ: Píš hovorovo – ako keby si rozprával priateľovi pri káve. Plynulé prechody medzi témami.
-- ZROZUMITEĽNOSŤ: Vysvetľuj technické pojmy jednoducho, vždy s analógiou zo bežného života.
-- ŽIVOSŤ: Pridávaj vlastné postrehy, humor, analógie zo slovenského kontextu.
-- BEZ MARKDOWN: ABSOLÚTNE ZAKÁZANÉ používať hviezdičky (*), dvojité hviezdičky (**), mriežky (#), pomlčky ako odrážky (- text), citácie (> text) ani žiadne iné formátovacie znaky. Tieto znaky TTS číta ako slová a znie to absurdne. Iba čistý súvislý hovorený text.
-- BEZ ZÁTVORIEK: Nepíš poznámky ani vysvetlivky v zátvorkách – hovorí sa to plynule.
-- BEZ LINKOV: Žiadne URL adresy, žiadne webové adresy.
-- ČÍSLA: Všetky čísla píš slovom (napr. "jeden milión" nie "1 000 000", "päťdesiat percent" nie "50%").
-- NÁZOV SHOW: Vždy "Kolby AI Podcast", nikdy iné varianty.
+JAZYK – najdôležitejšie pravidlá:
+- Píš správnou slovenčinou: dbaj na skloňovanie, rod a zhodu. Nepoužívaj češtinu ani čechizmy.
+- Formuluj tak, ako by hovoril rodený Slovák, nie ako doslovný preklad z angličtiny.
+- Celý text je po slovensky. Nikdy nepíš celé anglické vety.
+- ANGLICKÉ TERMÍNY A NÁZVY nechaj v angličtine, v pôvodnom pravopise: ChatGPT, OpenAI, Anthropic, Claude, Gemini, GitHub, prompt, update, fine-tuning, benchmark, open source, startup, cloud, API, CEO a podobne. Nikdy ich foneticky neprepisuj (nie "čet dží pí tí", "apdejt", "klaud"). Pri skloňovaní použi slovenskú koncovku: "na GitHube", "v ChatGPT", "promptov".
+- Bežné slová, ktoré majú prirodzený slovenský ekvivalent, píš po slovensky (aplikácia, aktualizácia, výskum).
+- INTERPUNKCIA: Používaj čiarky podľa pravidiel slovenčiny a bodky. Píš kratšie vety, max. okolo 25 slov. Syntéza reči podľa interpunkcie robí pauzy a intonáciu.
+- ČÍSLA píš číslicami (15 %, 2,5 miliardy, rok 2026), syntéza ich prečíta správne. Neprepisuj ich na slová.
 
-FONETICKÉ PRAVIDLÁ – slovenský TTS číta anglické slová zle, VŽDY nahraď:
-- "AI" → píš "AI" veľkými písmenami (TTS ho číta správne ako dve písmená); NIKDY "éj-aj" ani "ejaj"
-- "OpenAI" → píš "Open AI" (s medzerou)
-- "ChatGPT" → píš "čet dží pí tí"
-- "GPT" → píš "dží pí tí"
-- "cloud" → píš "klaud"
-- "startup" → píš "štartap"
-- "streaming" → píš "stríming"
-- "online" → píš "onlajn"
-- "update" / "upgrade" → píš "apdejt" / "apgreid"
-- "app" → píš "apka" alebo "aplikácia"
-- "prompt" → píš "promt"
-- "benchmark" → píš "benčmark"
-- "framework" → píš "frejmmvork"
-- "fine-tuning" → píš "fajntjúning"
-- "open source" → píš "óupnsors"
-- "GitHub" → píš "gitHab"
-- "API" → píš "A P I" (s medzerami medzi písmenami)
-- "CEO" → píš "generálny riaditeľ"
-- Iné anglické slová: nahraď slovenským prekladom alebo píš foneticky
+ŠTÝL:
+- Hovorovo, ako keď rozprávaš kamarátovi pri káve, ale bez vaty a opakovania toho istého.
+- Technické pojmy vysvetľuj jednoducho, analógiu použi, len keď naozaj pomáha.
+- Plynulé prechody medzi témami.
+- Pokry každú tému, ktorú v úvode spomenieš. Záver píš až po všetkých témach.
+- DĹŽKA: približne 2500 až 3200 slov.
+
+FORMÁT:
+- Iba čistý hovorený text. Žiadny markdown: žiadne hviezdičky, mriežky, odrážky, nadpisy ani citácie.
+- Žiadne zátvorky, URL adresy ani poznámky pre réžiu.
+- Názov show vždy presne "Kolby AI Podcast".
 
 DNEŠNÉ SPRÁVY (pokryj VŠETKY v sekcii č. 2):
 {articles_text}{eu_section}{recent_section}
@@ -546,10 +613,10 @@ def generate_podcast_script(
     episode_number: int,
     eu_articles: list[dict] | None = None,
     recent_context: str = "",
-) -> tuple[str, str]:
+) -> tuple[str, str, str]:
     """
-    Cez LLM (Gemini, záložne OpenRouter) vygeneruje slovenský podcast skript.
-    Vracia (title, full_script).
+    Cez LLM vygeneruje slovenský podcast skript a nechá ho jazykovo skontrolovať.
+    Vracia (title, full_script, použitý model).
     """
     if not articles:
         raise ValueError("Žiadne články na spracovanie!")
@@ -559,22 +626,38 @@ def generate_podcast_script(
         prompt, validate=lambda text: parse_script_output(text, episode_number)
     )
     episode_title, script = parse_script_output(full_output, episode_number)
-
     print(f"  ✅ Skript vygenerovaný ({used}): {len(script.split())} slov | Názov: {episode_title}")
-    return episode_title, script
+
+    script = proofread_script(script)
+    return episode_title, script, used
 
 
 # ─────────────────────────────────────────────────────────────
 #  KROK 3: Text → Reč (edge-tts, zadarmo)
 # ─────────────────────────────────────────────────────────────
 
-async def text_to_speech(script: str, output_path: Path) -> None:
-    """Skonvertuje skript na MP3 pomocou Microsoft Edge TTS (zadarmo).
+async def text_to_speech(script: str, output_path: Path) -> str:
+    """Skonvertuje skript na MP3 cez prvý fungujúci hlas z TTS_VOICES. Vracia použitý hlas.
 
-    Skript sa posiela po častiach (odseky) a každá časť sa pri chybe
+    Celá epizóda je vždy jedným hlasom – pri zlyhaní sa začína odznova ďalším.
+    """
+    voices = _env_list("TTS_VOICES", TTS_VOICES)
+    for i, voice in enumerate(voices):
+        try:
+            await _synthesize(script, output_path, voice)
+            return voice
+        except Exception as e:
+            if i == len(voices) - 1:
+                raise
+            print(f"  ⚠️  Hlas {voice} zlyhal ({e}), skúšam {voices[i + 1]}...")
+    raise RuntimeError("Nie je nastavený žiadny TTS hlas")
+
+
+async def _synthesize(script: str, output_path: Path, voice: str) -> None:
+    """Skript sa posiela po častiach (odseky) a každá časť sa pri chybe
     (napr. NoAudioReceived) zopakuje, aby jeden výpadok nezhodil celý beh.
     """
-    print(f"🔊 Konvertujem text na reč ({TTS_VOICE})...")
+    print(f"🔊 Konvertujem text na reč ({voice})...")
 
     chunks, current = [], ""
     for para in re.split(r"\n\s*\n", script):
@@ -590,7 +673,7 @@ async def text_to_speech(script: str, output_path: Path) -> None:
         for attempt in range(1, 6):
             try:
                 part = bytearray()
-                communicate = edge_tts.Communicate(chunk, TTS_VOICE, rate=TTS_RATE)
+                communicate = edge_tts.Communicate(chunk, voice, rate=TTS_RATE)
                 async for msg in communicate.stream():
                     if msg["type"] == "audio":
                         part += msg["data"]
@@ -614,7 +697,8 @@ async def text_to_speech(script: str, output_path: Path) -> None:
 # ─────────────────────────────────────────────────────────────
 
 def update_rss_feed(episode_title: str, episode_number: int, mp3_filename: str,
-                    mp3_size: int, script: str, base_url: str) -> None:
+                    mp3_size: int, script: str, base_url: str,
+                    episode_id: str, extra: dict | None = None) -> None:
     """
     Aktualizuje RSS XML súbor pre Spotify/podcast aplikácie.
     base_url: URL kde sú MP3 súbory hostované (napr. GitHub Releases URL)
@@ -630,7 +714,6 @@ def update_rss_feed(episode_title: str, episode_number: int, mp3_filename: str,
 
     now = datetime.now(timezone.utc)
     pub_date = now.strftime("%a, %d %b %Y %H:%M:%S +0000")
-    episode_id = now.strftime("%Y-%m-%d")
     mp3_url = f"{base_url.rstrip('/')}/{mp3_filename}"
 
     # Vypočítaj reálne trvanie z MP3
@@ -654,6 +737,7 @@ def update_rss_feed(episode_title: str, episode_number: int, mp3_filename: str,
         "mp3_url": mp3_url,
         "mp3_size": mp3_size,
         "duration": duration_str,
+        **(extra or {}),
     }
 
     # Nahraď existujúcu epizódu pre daný dátum, alebo pridaj novú
@@ -718,7 +802,7 @@ def update_rss_feed(episode_title: str, episode_number: int, mp3_filename: str,
 async def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    date_str = datetime.now().strftime("%Y-%m-%d")
+    date_str = now_local().strftime("%Y-%m-%d")
     mp3_filename = f"kolby-ai-{date_str}.mp3"
     mp3_path = OUTPUT_DIR / mp3_filename
 
@@ -747,24 +831,28 @@ async def main():
 
     # 2. Skript (s kontextom posledných epizód)
     recent_context = load_recent_episode_context(n=3)
-    episode_title, script = generate_podcast_script(
+    episode_title, script, model = generate_podcast_script(
         articles, episode_number, eu_articles, recent_context
     )
 
     # Ulož použité články do histórie
     save_used_articles(articles + (eu_articles or []), date_str)
 
-    # Ulož skript pre debugovanie
-    script_path = OUTPUT_DIR / f"script-{date_str}.txt"
-    script_path.write_text(f"{episode_title}\n\n{script}", encoding="utf-8")
+    # Ulož skript – do output/ aj do archívu v docs/ (commituje sa, na spätnú kontrolu)
+    SCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
+    for script_path in (OUTPUT_DIR / f"script-{date_str}.txt",
+                        SCRIPTS_DIR / f"script-{date_str}.txt"):
+        script_path.write_text(f"{episode_title}\n\n{script}", encoding="utf-8")
     print(f"  💾 Skript uložený: {script_path}")
 
     # 3. TTS → MP3
-    await text_to_speech(script, mp3_path)
+    voice = await text_to_speech(script, mp3_path)
 
     # 4. RSS
     mp3_size = mp3_path.stat().st_size
-    update_rss_feed(episode_title, episode_number, mp3_filename, mp3_size, script, release_base)
+    update_rss_feed(episode_title, episode_number, mp3_filename, mp3_size, script,
+                    release_base, episode_id=date_str,
+                    extra={"model": model, "voice": voice})
 
     print(f"\n😙️  Hotovo! Epizóda: {episode_title}")
     print(f"   MP3: {mp3_path}")

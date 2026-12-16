@@ -40,6 +40,9 @@ jobs:
     needs: check-time
     if: needs.check-time.outputs.run == 'true'
     runs-on: ubuntu-latest
+    env:
+      # Dátum epizódy (súbor, Release tag, deň v skripte) podľa Bratislavy, nie UTC
+      TZ: Europe/Bratislava
 
     steps:
       # ─── Stiahni repo ───────────────────────────────────────
@@ -62,7 +65,9 @@ jobs:
         shell: bash
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # Bezplatné OpenRouter modely sú vypnuté – píšu zlou slovenčinou.
+          # Ak zlyhá Gemini, epizóda sa nezverejní a príde e-mail.
+          # OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_REPO_OWNER: ${{ github.repository_owner }}
           GITHUB_REPO_NAME: ${{ github.event.repository.name }}
           PYTHONUNBUFFERED: "1"
@@ -102,7 +107,7 @@ jobs:
         run: |
           git config user.name "AI Podcast Bot"
           git config user.email "bot@ai-podcast.local"
-          git add docs/feed.xml docs/episodes.json docs/used_articles.json
+          git add docs/feed.xml docs/episodes.json docs/used_articles.json docs/scripts
           git diff --staged --quiet || git commit -m "😙️ Epizóda ${{ steps.date.outputs.DATE }}"
           git push
 
