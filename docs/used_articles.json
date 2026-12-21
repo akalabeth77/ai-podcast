@@ -128,5 +128,55 @@
     "url": "https://dennikn.sk/5901310/ai-agenti-vyhladavaju-jeden-druheho-a-komunikuju-v-neuralcine-ktorej-ludia-nerozumeju-varuje-prezident-microsoftu/",
     "title": "AI agenti vyhľadávajú jeden druhého a komunikujú v „neurálčine“, ktorej ľudia nerozumejú, varuje prezident Microsoftu",
     "date": "2026-12-16"
+  },
+  {
+    "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+    "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about/",
+    "title": "OpenAI shows the AI self-optimization potential Anthropic warned about",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/",
+    "title": "Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/",
+    "title": "OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
+    "title": "Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://openai.com/index/faster-inference-with-etched",
+    "title": "From better models to faster inference with Etched",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+    "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
+    "title": "datasette-import-from-url 0.1a1",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://dennikn.sk/5920432/vyberte-si-hotovost-a-pripravte-si-papierove-mapy-kanada-varuje-pred-kyberutokmi-finsky-prezident-sa-obava-ai-katastrofy/",
+    "title": "Vyberte si hotovosť a pripravte si papierové mapy. Kanada varuje pred kyberútokmi, fínsky prezident sa obáva AI katastrofy",
+    "date": "2026-12-21"
+  },
+  {
+    "url": "https://touchit.sk/chatgpt-ma-novy-hlasovy-model-vyskusajte-ho/957180/",
+    "title": "ChatGPT má nový hlasový model, vyskúšajte ho",
+    "date": "2026-12-21"
   }
 ]
