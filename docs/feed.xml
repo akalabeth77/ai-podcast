@@ -4,7 +4,7 @@
     <title>Kolby AI Podcast</title>
     <description>Kolby AI Podcast je týždenný slovenský podcast o umelej inteligencii. Každý pondelok technicky rozoberiem, čo sa nové dialo vo svete AI – nové modely, ako fungujú, benchmarky, open-source nástroje, výskum aj tip, čo si vyskúšať. Moderuje AI hlas, obsah generuje Gemini, správy čerpám z overených zdrojov. Ideálne na rannú kávu alebo cestou do práce.</description>
     <language>sk</language>
-    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-21</link>
+    <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-28</link>
     <ns0:author>Andrej Kolbaský</ns0:author>
     <ns0:explicit>false</ns0:explicit>
     <ns0:category text="Technology" />
@@ -16,8 +16,18 @@
     <image>
       <url>https://akalabeth77.github.io/ai-podcast/cover.png</url>
       <title>Kolby AI Podcast</title>
-      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-21</link>
+      <link>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-28</link>
     </image>
+    <item>
+      <title>Ep. 135: Zadné vrátka cez otázky a 16 agentov bez šéfa</title>
+      <description>Ahojte a vitajte pri Kolby AI Podcaste. Toto je epizóda číslo 135 a dnes je pondelok 28. decembra 2026. Ak počúvate medzi sviatkami, so zvyškami kapustnice a s jedným okom na produkcii, ste tu správne.
+
+Dnes začneme reasoning modelom, ktorý má len 72,9 milióna parametrov. Potom príde 16 coding agentov bez šéfa a bezpečnostný dozor nad agentmi od Google DeepMind. Pozrieme sa na robotickú kačičku, na to, ako AI mení štatistiku vo vede, a na zadné vrátka schované v tréningových otázkach. Nakoniec n...</description>
+      <pubDate>Mon, 28 Dec 2026 15:18:11 +0000</pubDate>
+      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-28/kolby-ai-2026-12-28.mp3</guid>
+      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-28/kolby-ai-2026-12-28.mp3" length="6876864" type="audio/mpeg" />
+      <ns0:duration>00:19:06</ns0:duration>
+    </item>
     <item>
       <title>Ep. 134: Agenti na svadbe, čipy s kódom od AI</title>
       <description>Ahojte, milí poslucháči, vitajte pri novej epizóde Kolby AI Podcastu. Toto je epizóda číslo 134 a dnes je pondelok 21. decembra 2026. Som rád, že ste zase tu.
@@ -579,16 +589,6 @@ Dnes máme naozaj nabitý program, priatelia. Prejdeme s...</description>
       <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-14/kolby-ai-2026-08-14.mp3</guid>
       <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-14/kolby-ai-2026-08-14.mp3" length="10803744" type="audio/mpeg" />
       <ns0:duration>00:30:00</ns0:duration>
-    </item>
-    <item>
-      <title>Ep. 75: Keď AI trénuje na nás: etika a osobná voľba</title>
-      <description>Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiatej prvej epizóde vášho obľúbeného podcastu. Dnes je štvrtok, trinásteho augusta dvetisícdvadsaťšesť, a opäť sa ponoríme do víru najnovších správ, ktoré menia náš svet.
-
-Dnes si posvietime na niekoľko kľúčových tém, ktoré rezonujú vo svete AI. Začneme tým, ako sa spoločnosť Twitch, patriaca pod Amazo...</description>
-      <pubDate>Thu, 13 Aug 2026 06:41:35 +0000</pubDate>
-      <guid>https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-13/kolby-ai-2026-08-13.mp3</guid>
-      <enclosure url="https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-13/kolby-ai-2026-08-13.mp3" length="10404288" type="audio/mpeg" />
-      <ns0:duration>00:28:54</ns0:duration>
     </item>
   </channel>
 </rss>

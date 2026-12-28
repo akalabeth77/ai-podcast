@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-28",
+    "number": 135,
+    "title": "Ep. 135: Zadné vrátka cez otázky a 16 agentov bez šéfa",
+    "description": "Ahojte a vitajte pri Kolby AI Podcaste. Toto je epizóda číslo 135 a dnes je pondelok 28. decembra 2026. Ak počúvate medzi sviatkami, so zvyškami kapustnice a s jedným okom na produkcii, ste tu správne.\n\nDnes začneme reasoning modelom, ktorý má len 72,9 milióna parametrov. Potom príde 16 coding agentov bez šéfa a bezpečnostný dozor nad agentmi od Google DeepMind. Pozrieme sa na robotickú kačičku, na to, ako AI mení štatistiku vo vede, a na zadné vrátka schované v tréningových otázkach. Nakoniec n...",
+    "pub_date": "Mon, 28 Dec 2026 15:18:11 +0000",
+    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-12-28/kolby-ai-2026-12-28.mp3",
+    "mp3_size": 6876864,
+    "duration": "00:19:06",
+    "model": "Claude/sonnet",
+    "voice": "sk-SK-LukasNeural"
+  },
+  {
     "id": "2026-12-21",
     "number": 134,
     "title": "Ep. 134: Agenti na svadbe, čipy s kódom od AI",
@@ -592,15 +604,5 @@
     "mp3_size": 10803744,
     "duration": "00:30:00",
     "number": 76
-  },
-  {
-    "id": "2026-08-13",
-    "title": "Ep. 75: Keď AI trénuje na nás: etika a osobná voľba",
-    "description": "Ahojte, milí poslucháči Kolby AI Podcastu, zvedavci budúcnosti a všetci, ktorí chcete držať krok s neuveriteľne rýchlym svetom umelej inteligencie! Srdečne vás vítam pri ďalšej, v poradí už šesťdesiatej prvej epizóde vášho obľúbeného podcastu. Dnes je štvrtok, trinásteho augusta dvetisícdvadsaťšesť, a opäť sa ponoríme do víru najnovších správ, ktoré menia náš svet.\n\nDnes si posvietime na niekoľko kľúčových tém, ktoré rezonujú vo svete AI. Začneme tým, ako sa spoločnosť Twitch, patriaca pod Amazo...",
-    "pub_date": "Thu, 13 Aug 2026 06:41:35 +0000",
-    "mp3_url": "https://github.com/akalabeth77/ai-podcast/releases/download/2026-08-13/kolby-ai-2026-08-13.mp3",
-    "mp3_size": 10404288,
-    "duration": "00:28:54",
-    "number": 75
   }
 ]

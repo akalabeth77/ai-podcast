@@ -1,45 +1,5 @@
 [
   {
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
-    "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
-    "date": "2026-12-07"
-  },
-  {
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
-    "title": "Welcome to the age of AI paranoia",
-    "date": "2026-12-07"
-  },
-  {
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
-    "title": "Apple could build an App Store for AI agents",
-    "date": "2026-12-07"
-  },
-  {
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
-    "title": "YouTube is demonetizing AI music",
-    "date": "2026-12-07"
-  },
-  {
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
-    "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
-    "date": "2026-12-07"
-  },
-  {
-    "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
-    "title": "Suno wants to redefine what counts as AI-generated music with new label",
-    "date": "2026-12-07"
-  },
-  {
-    "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
-    "title": "OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations",
-    "date": "2026-12-07"
-  },
-  {
-    "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
-    "title": "Tesla, SpaceX call off merger over disagreements on valuation",
-    "date": "2026-12-07"
-  },
-  {
     "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
     "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
     "date": "2026-12-14"
@@ -178,5 +138,55 @@
     "url": "https://touchit.sk/chatgpt-ma-novy-hlasovy-model-vyskusajte-ho/957180/",
     "title": "ChatGPT má nový hlasový model, vyskúšajte ho",
     "date": "2026-12-21"
+  },
+  {
+    "url": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
+    "title": "Meet Superintelligence 1: A 72.9M Reasoning Model",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
+    "title": "Microsoft Releases Agensh 1.5: 16 Coding Agents Beat 1 at Lower Cost",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "title": "Bringing real-time security oversight to AI agents",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/",
+    "title": "AI agents and AI-assisted peer reviews are standardizing statistical methods across science",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/",
+    "title": "\"Poisonless Poisoning\" lets researchers plant backdoors in AI models with tiny tweaks to training prompts",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+    "title": "llm-anthropic 0.32",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://latent.space/p/goodfire-2/",
+    "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://touchit.sk/europsky-superpocitac-s-10-000-gpu-od-nvidia-pomahaju-prevadzkovat-aj-slovaci/952602/",
+    "title": "Európsky superpočítač s 10 000 GPU od NVIDIA pomáhajú prevádzkovať aj Slováci",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://dennikn.sk/6457186/nech-som-tam-ako-santa-claus-a-na-saniach-veziem-zenu-starsi-ludia-sa-ai-boja-no-paci-sa-im-ze-je-trpezliva/",
+    "title": "Nech som tam ako Santa Claus a na saniach veziem ženu. Starší ľudia sa AI boja, no páči sa im, že je trpezlivá",
+    "date": "2026-12-28"
   }
 ]
